@@ -11,7 +11,7 @@ import webbrowser
 
 from maze import generate_maze
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent  # project root (serves index.html)
 
 
 def build_maze_payload(size: int) -> Dict[str, Any]:

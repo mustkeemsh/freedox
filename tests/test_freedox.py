@@ -5,9 +5,14 @@ from functools import partial
 from http.server import ThreadingHTTPServer
 import json
 import os
+from pathlib import Path
+import sys
 import threading
 import unittest
 from urllib.request import urlopen
+
+# Allow imports from the python/ package directory
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 

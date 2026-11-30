@@ -1,0 +1,7 @@
+__pycache__/
+*.py
+*.pyc
+requirements.txt
+.git/
+.gitignore
+README.md

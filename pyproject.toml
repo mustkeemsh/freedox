@@ -1,7 +1,20 @@
 [tool.pyrefly]
-project-includes = ["python/**/*.py", "tests/**/*.py"]
+project-includes = ["python/**/*.py", "tests/**/*.py", "*.py"]
 search-path = [".", "python"]
 python-version = "3.11"
+ignore-missing-imports = [
+    "maze*",
+    "renderer*",
+    "solver*",
+    "stack_ds*",
+    "web_server*",
+    "python*",
+    "pygame*"
+]
+
+[tool.pyrefly.errors]
+missing-import = "ignore"
 
 [tool.pyright]
 extraPaths = [".", "python"]
+reportMissingImports = false

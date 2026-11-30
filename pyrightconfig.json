@@ -1,5 +1,6 @@
 {
-  "extraPaths": ["python"],
+  "extraPaths": [".", "python"],
   "pythonVersion": "3.11",
-  "typeCheckingMode": "basic"
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "none"
 }

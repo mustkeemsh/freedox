@@ -1,8 +1,13 @@
 """Unit and headless UI render tests for Freedox (Free the Spider)."""
 
 from collections import deque
+from functools import partial
+from http.server import ThreadingHTTPServer
+import json
 import os
+import threading
 import unittest
+from urllib.request import urlopen
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
@@ -12,6 +17,7 @@ from maze import DIRECTIONS, Maze, generate_maze
 from renderer import FreedoxRenderer, SpiderAnimator
 from solver import FreedoxEngine
 from stack_ds import PathStack
+from web_server import FreedoxHTTPHandler, ROOT_DIR, build_maze_payload
 
 
 class TestPathStack(unittest.TestCase):
@@ -226,6 +232,35 @@ class TestHeadlessRendering(unittest.TestCase):
             )
         finally:
             pygame.quit()
+
+
+class TestWebServer(unittest.TestCase):
+    def test_build_maze_payload_and_http_endpoints(self) -> None:
+        payload = build_maze_payload(8)
+        self.assertEqual(payload["size"], 8)
+        self.assertEqual(payload["start"], [0, 0])
+        self.assertEqual(payload["goal"], [7, 7])
+        self.assertEqual(len(payload["walls"]), 8)
+
+        handler = partial(FreedoxHTTPHandler, directory=str(ROOT_DIR))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{port}/") as resp:
+                self.assertEqual(resp.status, 200)
+                html = resp.read().decode("utf-8")
+                self.assertIn("FREEDOX", html)
+
+            with urlopen(f"http://127.0.0.1:{port}/api/maze?size=10") as resp:
+                self.assertEqual(resp.status, 200)
+                data = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(data["size"], 10)
+                self.assertEqual(len(data["walls"]), 10)
+        finally:
+            server.shutdown()
+            server.server_close()
 
 
 if __name__ == "__main__":

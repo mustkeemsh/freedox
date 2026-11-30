@@ -21,14 +21,29 @@ A spider is trapped at the entrance **A `(0, 0)`** of a square maze and must rea
 
 ## Project Structure
 
-- `main.py` — Application entry point, game loop, and keyboard/mouse input handling.
+- `index.html`, `web/styles.css`, `web/app.js` — Browser/website version (HTML5 Canvas + responsive Stack UI; works both with `web_server.py` and as a static site on GitHub Pages / Vercel).
+- `web_server.py` — Built-in Python web server (`http://127.0.0.1:8000`) serving the web app and `/api/maze` powered by `maze.py`.
+- `main.py` — Desktop Pygame entry point, game loop, and keyboard/mouse input handling.
 - `maze.py` — Square grid/graph `Maze` and `Cell` representation plus randomized maze generation.
 - `stack_ds.py` — Explicit `PathStack` (LIFO stack) and `StackEvent` tracking.
 - `solver.py` — `FreedoxEngine` implementing step-by-step Stack DFS, backtracking, and manual play rules.
 - `renderer.py` — Pygame UI renderer, Home/Game screens, and animated 8-legged spider.
-- `test_freedox.py` — Unit and headless rendering tests.
+- `test_freedox.py` — Unit, headless rendering, and web server tests.
 
-## Quick Start
+## Run on a Website (Browser)
+
+### Option 1: Local Python Web Server (zero extra dependencies)
+```bash
+python web_server.py --open
+```
+Then open `http://127.0.0.1:8000/` in your browser.
+
+### Option 2: GitHub Pages / Static Hosting
+1. Open your GitHub repository **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Choose branch `main` and folder `/ (root)`, then click **Save**.
+
+## Run Desktop Version (Pygame)
 
 ```bash
 pip install -r requirements.txt

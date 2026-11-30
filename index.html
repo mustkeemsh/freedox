@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FREEDOX — Free the Spider (Stack DFS &amp; Backtracking)</title>
+  <link rel="stylesheet" href="web/styles.css" />
+</head>
+<body>
+  <!-- HOME SCREEN -->
+  <main id="home-screen" class="screen active">
+    <div class="web-backdrop" aria-hidden="true"></div>
+    <section class="home-card">
+      <div class="home-spider-badge">
+        <canvas id="home-spider-canvas" width="76" height="76"></canvas>
+      </div>
+      <h1 class="home-title">FREEDOX</h1>
+      <p class="home-subtitle">Free the Spider &bull; Stack (DFS &amp; Backtracking)</p>
+
+      <div class="home-info-grid">
+        <div class="story-col">
+          <h2>THE STORY</h2>
+          <p>
+            A spider is trapped at entrance <strong>A (0,0)</strong> of a square maze.
+            Every forward step <strong>PUSHes</strong> the new cell onto a Stack.
+            When a cell has no unvisited way forward, it is a dead end:
+            the cell is <strong>POPped</strong> in red, and the spider backtracks until
+            it finds another path &mdash; repeating until it escapes at <strong>B</strong>!
+          </p>
+        </div>
+        <div class="legend-col">
+          <h2>VISUAL GUIDE</h2>
+          <ul>
+            <li><span class="dot emerald"></span> A : Entrance (Stack Base)</li>
+            <li><span class="dot amber"></span> B : Exit (Freedom)</li>
+            <li><span class="dot cyan"></span> Line : Active Stack Path</li>
+            <li><span class="dot red"></span> Red : Popped Dead End</li>
+            <li><span class="dot cyan-ring"></span> TOP : Current Spider Cell</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="size-selector-wrap">
+        <span class="section-label">SELECT MAZE SIZE</span>
+        <div class="size-pills" id="home-size-pills">
+          <button type="button" class="pill-btn" data-size="8">8 x 8</button>
+          <button type="button" class="pill-btn active" data-size="10">10 x 10</button>
+          <button type="button" class="pill-btn" data-size="12">12 x 12</button>
+          <button type="button" class="pill-btn" data-size="15">15 x 15</button>
+        </div>
+      </div>
+
+      <div class="launch-actions">
+        <button type="button" id="btn-start-auto" class="cta-btn cta-emerald">
+          WATCH AUTO DFS
+        </button>
+        <button type="button" id="btn-start-manual" class="cta-btn cta-indigo">
+          PLAY MANUAL MODE
+        </button>
+      </div>
+
+      <p class="shortcut-hint">
+        Shortcuts: ENTER = Watch Auto DFS &bull; M = Play Manual
+      </p>
+    </section>
+  </main>
+
+  <!-- GAME SCREEN -->
+  <main id="game-screen" class="screen">
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="brand">FREEDOX</span>
+        <span id="mode-badge" class="mode-badge auto">AUTO DFS</span>
+        <div class="header-sizes" id="header-size-pills">
+          <span class="hdr-label">SIZE:</span>
+          <button type="button" class="mini-pill" data-size="8">8x8</button>
+          <button type="button" class="mini-pill active" data-size="10">10x10</button>
+          <button type="button" class="mini-pill" data-size="12">12x12</button>
+          <button type="button" class="mini-pill" data-size="15">15x15</button>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="btn-reset" class="hdr-btn">Reset</button>
+        <button type="button" id="btn-new-maze" class="hdr-btn hdr-cyan">New Maze</button>
+        <button type="button" id="btn-home" class="hdr-btn">Home</button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <!-- LEFT: MAZE + CONTROLS -->
+      <section class="maze-column">
+        <div class="maze-card" id="maze-card">
+          <canvas id="maze-canvas"></canvas>
+
+          <!-- VICTORY OVERLAY MODAL -->
+          <div id="victory-modal" class="victory-modal hidden" role="dialog" aria-modal="true">
+            <div class="victory-dialog">
+              <h2 class="victory-title">SPIDER IS FREE!</h2>
+              <p id="victory-sub" class="victory-sub">
+                Escaped from A (0,0) to B (9,9) via Stack DFS
+              </p>
+
+              <div class="victory-stats">
+                <div class="v-stat">
+                  <span class="v-lbl">FINAL PATH</span>
+                  <span id="v-path-len" class="v-val emerald">0 cells</span>
+                </div>
+                <div class="v-stat">
+                  <span class="v-lbl">TOTAL MOVES</span>
+                  <span id="v-moves" class="v-val cyan">0</span>
+                </div>
+                <div class="v-stat">
+                  <span class="v-lbl">CELLS POPPED</span>
+                  <span id="v-popped" class="v-val red">0</span>
+                </div>
+              </div>
+
+              <div class="v-path-box">
+                <span class="v-path-hdr">FINAL PATH (A &rarr; B) REMAINING ON STACK</span>
+                <p id="v-path-list" class="v-path-list"></p>
+              </div>
+
+              <div class="victory-actions">
+                <button type="button" id="btn-view-maze" class="hdr-btn hdr-cyan">View Maze</button>
+                <button type="button" id="btn-v-replay" class="hdr-btn hdr-blue">Replay</button>
+                <button type="button" id="btn-v-new" class="hdr-btn hdr-emerald">New Maze</button>
+                <button type="button" id="btn-v-home" class="hdr-btn">Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROL BAR -->
+        <div class="controls-bar" id="controls-bar">
+          <div id="auto-controls" class="controls-group">
+            <button type="button" id="btn-play-pause" class="ctrl-btn ctrl-emerald">Pause</button>
+            <button type="button" id="btn-step" class="ctrl-btn">Step</button>
+            <div class="speed-group">
+              <span class="hdr-label">SPEED</span>
+              <button type="button" class="mini-pill speed-btn active" data-speed="1">1x</button>
+              <button type="button" class="mini-pill speed-btn" data-speed="2">2x</button>
+              <button type="button" class="mini-pill speed-btn" data-speed="4">4x</button>
+              <button type="button" class="mini-pill speed-btn" data-speed="8">8x</button>
+            </div>
+            <button type="button" id="btn-to-manual" class="ctrl-btn ctrl-indigo push-right">
+              Play Manual
+            </button>
+          </div>
+
+          <div id="manual-controls" class="controls-group hidden">
+            <button type="button" id="btn-manual-pop" class="ctrl-btn ctrl-pop">
+              POP (Backtrack)
+            </button>
+            <button type="button" id="btn-to-auto" class="ctrl-btn ctrl-emerald">
+              Auto-Finish DFS
+            </button>
+            <span id="manual-hint" class="manual-hint">
+              Arrows / WASD / Click adjacent dot
+            </span>
+          </div>
+
+          <div id="win-banner" class="win-banner hidden">
+            <span id="win-banner-text" class="win-banner-text">
+              SPIDER IS FREE!
+            </span>
+            <button type="button" id="btn-show-summary" class="ctrl-btn ctrl-emerald">
+              Show Summary
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: STACK & DEAD ENDS INSPECTOR -->
+      <aside class="side-panel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">MOVES</span>
+            <span id="stat-moves" class="stat-value cyan">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">POPPED</span>
+            <span id="stat-popped" class="stat-value red">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">STACK SIZE</span>
+            <span id="stat-stack-size" class="stat-value emerald">1</span>
+          </div>
+        </div>
+
+        <div class="op-badges">
+          <div id="badge-push" class="op-badge active-push">PUSH</div>
+          <div id="badge-pop" class="op-badge">POP</div>
+        </div>
+
+        <div id="event-banner" class="event-banner push">
+          PUSH A (0, 0): spider enters maze
+        </div>
+
+        <div class="stack-header">
+          <span class="stack-title">STACK</span>
+          <span class="stack-sub">LIFO Path (Bottom: A &rarr; TOP)</span>
+        </div>
+
+        <div id="stack-container" class="stack-container">
+          <!-- Stack slots populated dynamically from bottom (A) to TOP -->
+        </div>
+
+        <div class="popped-box">
+          <div class="popped-hdr">
+            <span>POPPED DEAD ENDS (<span id="popped-count-lbl">0</span>)</span>
+          </div>
+          <div id="popped-list" class="popped-list">
+            <span class="popped-empty">None yet &mdash; spider hasn't hit a dead end.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="web/app.js"></script>
+</body>
+</html>

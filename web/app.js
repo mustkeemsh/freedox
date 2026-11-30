@@ -1345,7 +1345,15 @@
     }
   });
 
-  window.addEventListener("resize", resizeMazeCanvas);
+  function handleResize() {
+    resizeMazeCanvas();
+    if (state.screen === "GAME") {
+      syncUiPanels();
+    }
+  }
+
+  window.addEventListener("resize", handleResize);
+  window.addEventListener("orientationchange", handleResize);
 
   window.addEventListener("keydown", (evt) => {
     if (state.screen === "HOME") {

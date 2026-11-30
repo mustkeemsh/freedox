@@ -16,6 +16,22 @@
   --text-dim: #64748b;
   --mono: "Consolas", "Cascadia Mono", "Courier New", monospace;
   --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+  /* Desktop size defaults (switch dynamically on mobile) */
+  --font-brand: 21px;
+  --font-badge: 12px;
+  --font-btn: 13px;
+  --font-stat-num: 22px;
+  --font-stat-lbl: 11px;
+  --font-mono-sm: 13px;
+  --font-stack-slot: 13px;
+  --btn-h-primary: 38px;
+  --btn-h-header: 34px;
+  --hdr-padding-x: 14px;
+  --ctrl-padding-x: 16px;
+  --joy-size: 54px;
+  --joy-font: 18px;
+  --pop-font: 13px;
 }
 
 * {
@@ -312,7 +328,7 @@ button:disabled {
 }
 
 .brand {
-  font-size: 21px;
+  font-size: var(--font-brand);
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -321,7 +337,7 @@ button:disabled {
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--panel-alt);
-  font-size: 12px;
+  font-size: var(--font-badge);
   font-weight: 800;
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -371,13 +387,13 @@ button:disabled {
 }
 
 .hdr-btn {
-  height: 34px;
-  padding: 0 14px;
+  height: var(--btn-h-header);
+  padding: var(--hdr-padding-x);
   border-radius: 8px;
   background: var(--panel-alt);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--font-btn);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -473,13 +489,13 @@ button:disabled {
 }
 
 .ctrl-btn {
-  height: 38px;
-  padding: 0 16px;
+  height: var(--btn-h-primary);
+  padding: var(--ctrl-padding-x);
   border-radius: 8px;
   background: var(--panel-alt);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--font-btn);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -587,7 +603,7 @@ button:disabled {
 
 .stat-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--font-stat-lbl);
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -596,7 +612,7 @@ button:disabled {
   display: block;
   margin-top: 2px;
   font-family: var(--mono);
-  font-size: 22px;
+  font-size: var(--font-stat-num);
   font-weight: 800;
 }
 
@@ -704,7 +720,7 @@ button:disabled {
   background: var(--panel-alt);
   border: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--font-stack-slot);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -925,13 +941,13 @@ button:disabled {
 }
 
 .joy-btn {
-  width: 54px;
-  height: 54px;
+  width: var(--joy-size);
+  height: var(--joy-size);
   border-radius: 12px;
   background: #17243c;
   border: 2px solid var(--border);
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: var(--joy-font);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -963,7 +979,7 @@ button:disabled {
   background: #2b1520;
   border-color: #991b1b;
   color: var(--red-soft);
-  font-size: 13px;
+  font-size: var(--pop-font);
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -1047,6 +1063,23 @@ button:disabled {
 
 /* Mobile phones (portrait, <= 680px) */
 @media (max-width: 680px) {
+  :root {
+    --font-brand: 17px;
+    --font-badge: 11px;
+    --font-btn: 12px;
+    --font-stat-num: 18px;
+    --font-stat-lbl: 10px;
+    --font-mono-sm: 11px;
+    --font-stack-slot: 11px;
+    --btn-h-primary: 36px;
+    --btn-h-header: 30px;
+    --hdr-padding-x: 8px;
+    --ctrl-padding-x: 8px;
+    --joy-size: 50px;
+    --joy-font: 16px;
+    --pop-font: 12px;
+  }
+
   .btn-text-short {
     display: inline;
   }
@@ -1065,25 +1098,8 @@ button:disabled {
     gap: 6px;
   }
 
-  .brand {
-    font-size: 17px;
-    letter-spacing: 0.5px;
-  }
-
-  .mode-badge {
-    font-size: 11px;
-    padding: 3px 8px;
-  }
-
   .top-right {
     gap: 5px;
-  }
-
-  .hdr-btn {
-    height: 30px;
-    padding: 0 8px;
-    font-size: 12px;
-    border-radius: 6px;
   }
 
   /* Manual controls on mobile: 3 equal buttons in one neat row */
@@ -1182,33 +1198,29 @@ button:disabled {
 
 /* Extra small mobile phones (<= 380px) */
 @media (max-width: 380px) {
+  :root {
+    --font-brand: 15px;
+    --font-badge: 10px;
+    --font-btn: 11px;
+    --font-stat-num: 16px;
+    --font-stat-lbl: 9px;
+    --font-mono-sm: 10px;
+    --font-stack-slot: 10px;
+    --btn-h-primary: 34px;
+    --btn-h-header: 28px;
+    --hdr-padding-x: 6px;
+    --ctrl-padding-x: 6px;
+    --joy-size: 46px;
+    --joy-font: 15px;
+    --pop-font: 11px;
+  }
+
   .top-bar {
     padding: 0 6px;
     gap: 4px;
   }
 
-  .brand {
-    font-size: 15px;
-  }
-
-  .mode-badge {
-    font-size: 10px;
-    padding: 2px 6px;
-  }
-
   .top-right {
     gap: 3px;
-  }
-
-  .hdr-btn {
-    height: 28px;
-    padding: 0 6px;
-    font-size: 11px;
-  }
-
-  .joy-btn {
-    width: 48px;
-    height: 48px;
-    font-size: 16px;
   }
 }

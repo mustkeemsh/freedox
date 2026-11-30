@@ -1,4 +1,3 @@
 # Pyrefly configuration — adds python/ to the module search path
-# so tests/test_freedox.py can import maze, renderer, solver, etc.
-[tool.pyrefly]
-search_path = ["python"]
+# so tests/test_freedox.py and python/*.py resolve imports cleanly.
+search-path = ["python"]

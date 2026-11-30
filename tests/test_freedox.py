@@ -43,8 +43,11 @@ class TestPathStack(unittest.TestCase):
         self.assertEqual(popped, (0, 2))
         self.assertEqual(st.peek(), (0, 1))
         self.assertEqual(len(st), 2)
-        self.assertEqual(st.last_event().op, "POP")
-        self.assertEqual(st.last_event().cell, (0, 2))
+        last_ev = st.last_event()
+        self.assertIsNotNone(last_ev)
+        assert last_ev is not None
+        self.assertEqual(last_ev.op, "POP")
+        self.assertEqual(last_ev.cell, (0, 2))
 
         st.clear()
         self.assertTrue(st.is_empty())

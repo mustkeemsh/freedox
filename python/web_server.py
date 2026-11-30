@@ -82,5 +82,8 @@ def main() -> None:
         server.server_close()
 
 
+run_server = main
+
+
 if __name__ == "__main__":
     main()

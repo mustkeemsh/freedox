@@ -5,3 +5,5 @@ __pycache__/
 .git/
 .gitignore
 README.md
+pyrightconfig.json
+pyrefly.toml

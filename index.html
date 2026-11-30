@@ -154,8 +154,11 @@
             <button type="button" id="btn-to-auto" class="ctrl-btn ctrl-emerald">
               Auto-Finish DFS
             </button>
+            <button type="button" id="btn-toggle-joy" class="ctrl-btn mini-pill active" title="Toggle On-Screen Joystick">
+              🕹️ Joystick
+            </button>
             <span id="manual-hint" class="manual-hint">
-              Arrows / WASD / Click adjacent dot
+              Arrows / WASD / Joystick
             </span>
           </div>
 
@@ -166,6 +169,20 @@
             <button type="button" id="btn-show-summary" class="ctrl-btn ctrl-emerald">
               Show Summary
             </button>
+          </div>
+        </div>
+        <!-- MOBILE JOYSTICK — visible only in manual mode on touch screens -->
+        <div id="joystick-pad" class="joystick-pad hidden" aria-label="Directional controls">
+          <div class="joy-row">
+            <button type="button" class="joy-btn" id="joy-up" aria-label="Move Up">▲</button>
+          </div>
+          <div class="joy-row joy-middle">
+            <button type="button" class="joy-btn" id="joy-left" aria-label="Move Left">◀</button>
+            <button type="button" class="joy-btn joy-pop" id="joy-pop" aria-label="POP / Backtrack">POP</button>
+            <button type="button" class="joy-btn" id="joy-right" aria-label="Move Right">▶</button>
+          </div>
+          <div class="joy-row">
+            <button type="button" class="joy-btn" id="joy-down" aria-label="Move Down">▼</button>
           </div>
         </div>
       </section>

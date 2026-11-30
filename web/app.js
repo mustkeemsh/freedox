@@ -626,6 +626,15 @@
   const vPopped = document.getElementById("v-popped");
   const vPathList = document.getElementById("v-path-list");
 
+  // Mobile / Website Joystick
+  const btnToggleJoy = document.getElementById("btn-toggle-joy");
+  const joystickPad = document.getElementById("joystick-pad");
+  const joyUp = document.getElementById("joy-up");
+  const joyDown = document.getElementById("joy-down");
+  const joyLeft = document.getElementById("joy-left");
+  const joyRight = document.getElementById("joy-right");
+  const joyPop = document.getElementById("joy-pop");
+
   // App State
   const state = {
     screen: "HOME",
@@ -634,6 +643,7 @@
     autoRunning: true,
     speedMult: 1,
     showVictoryModal: true,
+    showJoystick: true,
     maze: null,
     engine: null,
     animator: null,
@@ -710,6 +720,19 @@
       ? "DEAD END! Click POP or press Backspace"
       : "Arrows / WASD / Click adjacent dot";
     manualHint.classList.toggle("dead-end", atDeadEnd);
+
+    // Joystick Pad visibility & state
+    if (joystickPad) {
+      const showJoy = state.mode === "MANUAL" && !finishedSettled && state.showJoystick;
+      joystickPad.classList.toggle("hidden", !showJoy);
+      if (btnToggleJoy) {
+        btnToggleJoy.classList.toggle("active", state.showJoystick);
+      }
+      if (joyPop) {
+        joyPop.disabled = !canPop;
+        joyPop.classList.toggle("dead-end", atDeadEnd && canPop);
+      }
+    }
 
     // Metrics
     statMoves.textContent = String(eng.movesCount);
@@ -1202,6 +1225,34 @@
   btnToAuto.addEventListener("click", toggleMode);
   btnManualPop.addEventListener("click", manualPop);
 
+  // Joystick button listeners (responsive to both touch and mouse clicks)
+  function bindJoyButton(btn, action) {
+    if (!btn) return;
+    let lastTime = 0;
+    const handler = (evt) => {
+      if (evt.cancelable) evt.preventDefault();
+      const now = performance.now();
+      if (now - lastTime < 90) return;
+      lastTime = now;
+      action();
+    };
+    btn.addEventListener("pointerdown", handler);
+    btn.addEventListener("click", handler);
+  }
+
+  bindJoyButton(joyUp, () => manualMoveDelta(-1, 0));
+  bindJoyButton(joyDown, () => manualMoveDelta(1, 0));
+  bindJoyButton(joyLeft, () => manualMoveDelta(0, -1));
+  bindJoyButton(joyRight, () => manualMoveDelta(0, 1));
+  bindJoyButton(joyPop, () => manualPop());
+
+  if (btnToggleJoy) {
+    btnToggleJoy.addEventListener("click", () => {
+      state.showJoystick = !state.showJoystick;
+      syncUiPanels();
+    });
+  }
+
   document.getElementById("btn-view-maze").addEventListener("click", () => {
     state.showVictoryModal = false;
     syncUiPanels();
@@ -1229,6 +1280,67 @@
     const [curR, curC] = state.engine.currentPos;
     if (Math.abs(clicked[0] - curR) + Math.abs(clicked[1] - curC) === 1) {
       applyStepResult(state.engine.manualMove(clicked));
+    }
+  });
+
+  // Touch swipe & tap controls on maze canvas for mobile
+  let touchStartX = null;
+  let touchStartY = null;
+
+  mazeCanvas.addEventListener(
+    "touchstart",
+    (evt) => {
+      if (state.mode !== "MANUAL" || !state.engine || state.engine.finished) return;
+      if (evt.touches.length === 1) {
+        touchStartX = evt.touches[0].clientX;
+        touchStartY = evt.touches[0].clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  mazeCanvas.addEventListener(
+    "touchmove",
+    (evt) => {
+      if (state.mode === "MANUAL" && touchStartX !== null) {
+        if (evt.cancelable) evt.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  mazeCanvas.addEventListener("touchend", (evt) => {
+    if (state.mode !== "MANUAL" || !state.engine || state.engine.finished || state.animator.isMoving()) {
+      touchStartX = null;
+      touchStartY = null;
+      return;
+    }
+    if (touchStartX === null || touchStartY === null || evt.changedTouches.length === 0) return;
+
+    const t = evt.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+
+    if (Math.hypot(dx, dy) < 18) {
+      // Tap on cell
+      const clicked = getMazeCellFromMouse(t);
+      if (!clicked) return;
+      const [curR, curC] = state.engine.currentPos;
+      if (Math.abs(clicked[0] - curR) + Math.abs(clicked[1] - curC) === 1) {
+        applyStepResult(state.engine.manualMove(clicked));
+      }
+      return;
+    }
+
+    // Directional swipe move
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) manualMoveDelta(0, 1);
+      else manualMoveDelta(0, -1);
+    } else {
+      if (dy > 0) manualMoveDelta(1, 0);
+      else manualMoveDelta(-1, 0);
     }
   });
 

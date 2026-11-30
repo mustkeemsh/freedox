@@ -881,11 +881,12 @@ button:disabled {
   }
 
   .maze-card {
-    min-height: 440px;
+    min-height: 340px;
+    padding: 8px;
   }
 
   .side-panel {
-    min-height: 460px;
+    min-height: 400px;
   }
 
   .home-info-grid {
@@ -902,4 +903,103 @@ button:disabled {
   .header-sizes {
     display: none;
   }
+
+  .controls-bar {
+    height: auto;
+    min-height: 50px;
+    padding: 8px 10px;
+  }
+
+  .controls-group {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .manual-hint {
+    display: none;
+  }
+}
+
+/* ---------------- MOBILE & WEBSITE JOYSTICK D-PAD ---------------- */
+.joystick-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0 6px;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.joy-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.joy-middle {
+  align-items: center;
+}
+
+.joy-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--panel-alt);
+  border: 2px solid var(--border);
+  color: var(--text-primary);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background 0.1s, border-color 0.1s, transform 0.08s;
+}
+
+.joy-btn:hover:not(:disabled) {
+  background: #28395a;
+  border-color: var(--cyan);
+}
+
+.joy-btn:active:not(:disabled) {
+  background: #1b4965;
+  border-color: var(--cyan);
+  transform: scale(0.92);
+}
+
+.joy-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.joy-pop {
+  background: #2b1520;
+  border-color: #991b1b;
+  color: var(--red-soft);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.joy-pop:hover:not(:disabled) {
+  background: #42161f;
+  border-color: var(--red);
+}
+
+.joy-pop:active:not(:disabled) {
+  background: #6e1a26;
+  border-color: var(--red-soft);
+  transform: scale(0.92);
+}
+
+.joy-pop.dead-end {
+  background: #871e2c;
+  border: 2px solid var(--red);
+  color: #fff;
+  animation: pulse-pop 1s infinite ease-in-out;
 }

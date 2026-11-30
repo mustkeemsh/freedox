@@ -99,7 +99,7 @@ body {
 }
 
 .home-title {
-  font-size: 46px;
+  font-size: clamp(30px, 7vw, 46px);
   font-weight: 800;
   letter-spacing: 2px;
   line-height: 1.05;
@@ -276,6 +276,15 @@ button:disabled {
   color: var(--text-dim);
 }
 
+/* Responsive text helpers */
+.btn-text-short {
+  display: none;
+}
+
+.btn-text-full {
+  display: inline;
+}
+
 /* ---------------- GAME SCREEN ---------------- */
 #game-screen {
   flex-direction: column;
@@ -298,8 +307,8 @@ button:disabled {
 .top-right {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .brand {
@@ -315,6 +324,7 @@ button:disabled {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .mode-badge.auto {
@@ -367,8 +377,9 @@ button:disabled {
   background: var(--panel-alt);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .hdr-btn:hover:not(:disabled) {
@@ -414,10 +425,10 @@ button:disabled {
 .maze-card {
   position: relative;
   flex: 1;
-  min-height: 360px;
+  min-height: 320px;
   background: var(--panel-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -433,10 +444,10 @@ button:disabled {
 
 /* Controls Bar */
 .controls-bar {
-  height: 58px;
+  height: 56px;
   background: var(--panel-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 0 12px;
   display: flex;
   align-items: center;
@@ -468,8 +479,11 @@ button:disabled {
   background: var(--panel-alt);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ctrl-btn:hover:not(:disabled) {
@@ -494,9 +508,16 @@ button:disabled {
   background: #474ba6;
 }
 
+.ctrl-pop {
+  background: #2d141e;
+  border-color: var(--red);
+  color: var(--red-soft);
+}
+
 .ctrl-pop.dead-end {
   background: #871e2c;
   border: 2px solid var(--red);
+  color: #fff;
   animation: pulse-pop 1s infinite ease-in-out;
 }
 
@@ -507,7 +528,7 @@ button:disabled {
 
 .manual-hint {
   margin-left: 6px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -522,7 +543,6 @@ button:disabled {
   background: #0c3e30;
   border: 2px solid var(--emerald-bright);
   border-radius: 9px;
-  margin: 0 -12px;
   padding: 0 14px;
   display: flex;
   align-items: center;
@@ -531,20 +551,24 @@ button:disabled {
 }
 
 .win-banner-text {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---------------- RIGHT SIDE PANEL ---------------- */
 .side-panel {
   background: var(--panel-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-height: 0;
+  overflow-y: auto;
 }
 
 .stats-grid {
@@ -619,7 +643,7 @@ button:disabled {
   background: #0f172a;
   border: 1px solid var(--cyan);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -657,6 +681,7 @@ button:disabled {
 .stack-container {
   flex: 1;
   min-height: 180px;
+  max-height: 320px;
   background: #0d1424;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -679,7 +704,7 @@ button:disabled {
   background: var(--panel-alt);
   border: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -773,71 +798,79 @@ button:disabled {
   color: var(--text-primary);
 }
 
-/* ---------------- VICTORY MODAL ---------------- */
+/* ---------------- VICTORY OVERLAY MODAL (GLOBAL CENTERED) ---------------- */
 .victory-modal {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: rgba(6, 10, 20, 0.72);
+  background: rgba(5, 9, 20, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  z-index: 10;
+  padding: 16px;
+  z-index: 9999;
+  overflow-y: auto;
 }
 
 .victory-dialog {
-  width: min(490px, 100%);
+  width: min(500px, 94vw);
   background: #111b30;
   border: 2px solid var(--emerald-bright);
-  border-radius: 16px;
-  padding: 24px 22px 20px;
+  border-radius: 18px;
+  padding: 24px 20px 20px;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(16, 185, 129, 0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .victory-title {
-  font-size: 28px;
+  font-size: clamp(24px, 5vw, 30px);
   font-weight: 800;
   color: var(--emerald-bright);
+  letter-spacing: 0.5px;
 }
 
 .victory-sub {
-  margin-top: 6px;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .victory-stats {
-  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .v-stat {
   background: var(--panel-bg);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 6px;
+  padding: 8px 4px;
 }
 
 .v-lbl {
   display: block;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--text-muted);
+  letter-spacing: 0.5px;
 }
 
 .v-val {
   display: block;
-  margin-top: 4px;
+  margin-top: 2px;
   font-family: var(--mono);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
 }
 
 .v-path-box {
-  margin-top: 14px;
   background: #0c1322;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -857,76 +890,25 @@ button:disabled {
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.5;
-  max-height: 76px;
+  max-height: 70px;
   overflow-y: auto;
   color: var(--text-primary);
 }
 
 .victory-actions {
-  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
+  margin-top: 6px;
 }
 
-/* Responsive breakpoint for smaller viewports */
-@media (max-width: 980px) {
-  #game-screen {
-    height: auto;
-    min-height: 100vh;
-  }
-
-  .game-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .maze-card {
-    min-height: 340px;
-    padding: 8px;
-  }
-
-  .side-panel {
-    min-height: 400px;
-  }
-
-  .home-info-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .legend-col {
-    border-left: none;
-    border-top: 1px solid var(--border);
-    padding-left: 0;
-    padding-top: 14px;
-  }
-
-  .header-sizes {
-    display: none;
-  }
-
-  .controls-bar {
-    height: auto;
-    min-height: 50px;
-    padding: 8px 10px;
-  }
-
-  .controls-group {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .manual-hint {
-    display: none;
-  }
-}
-
-/* ---------------- MOBILE & WEBSITE JOYSTICK D-PAD ---------------- */
+/* ---------------- MOBILE & ON-SCREEN JOYSTICK D-PAD ---------------- */
 .joystick-pad {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 10px 0 6px;
+  padding: 8px 0;
   flex-shrink: 0;
   user-select: none;
   -webkit-user-select: none;
@@ -943,25 +925,25 @@ button:disabled {
 }
 
 .joy-btn {
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   border-radius: 12px;
-  background: var(--panel-alt);
+  background: #17243c;
   border: 2px solid var(--border);
   color: var(--text-primary);
-  font-size: 20px;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   transition: background 0.1s, border-color 0.1s, transform 0.08s;
 }
 
 .joy-btn:hover:not(:disabled) {
-  background: #28395a;
+  background: #25385d;
   border-color: var(--cyan);
 }
 
@@ -1002,4 +984,231 @@ button:disabled {
   border: 2px solid var(--red);
   color: #fff;
   animation: pulse-pop 1s infinite ease-in-out;
+}
+
+/* ---------------- RESPONSIVE MEDIA QUERIES (TABLETS & PHONES) ---------------- */
+@media (max-width: 980px) {
+  #game-screen {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 10px 12px 24px;
+  }
+
+  .maze-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    min-height: 280px;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+  }
+
+  .side-panel {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    min-height: auto;
+  }
+
+  .home-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legend-col {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 14px;
+  }
+
+  .header-sizes {
+    display: none;
+  }
+
+  .controls-bar {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+
+  .manual-hint {
+    display: none;
+  }
+}
+
+/* Mobile phones (portrait, <= 680px) */
+@media (max-width: 680px) {
+  .btn-text-short {
+    display: inline;
+  }
+
+  .btn-text-full {
+    display: none;
+  }
+
+  .top-bar {
+    height: 52px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .top-left {
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 17px;
+    letter-spacing: 0.5px;
+  }
+
+  .mode-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .top-right {
+    gap: 5px;
+  }
+
+  .hdr-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+
+  /* Manual controls on mobile: 3 equal buttons in one neat row */
+  #manual-controls {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+    align-items: center;
+  }
+
+  #btn-manual-pop,
+  #btn-to-auto,
+  #btn-toggle-joy {
+    flex: 1;
+    height: 38px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  /* Auto controls on mobile */
+  #auto-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+
+  #btn-play-pause,
+  #btn-step {
+    flex: 1;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  #btn-to-manual {
+    flex: 1.2;
+    height: 36px;
+    font-size: 12px;
+    margin-left: 0;
+  }
+
+  .speed-group {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+    margin-top: 4px;
+    gap: 6px;
+  }
+
+  .speed-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  /* Win banner on mobile */
+  .win-banner {
+    padding: 6px 10px;
+    min-height: 40px;
+  }
+
+  .win-banner-text {
+    font-size: 12px;
+  }
+
+  /* Victory modal on mobile: 2x2 action buttons */
+  .victory-actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .victory-actions .hdr-btn {
+    height: 38px;
+    font-size: 13px;
+  }
+
+  /* Home screen on mobile */
+  .home-card {
+    padding: 24px 16px;
+  }
+
+  .home-title {
+    font-size: clamp(28px, 8vw, 42px);
+  }
+
+  .cta-btn {
+    min-width: 100%;
+    width: 100%;
+    height: 48px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small mobile phones (<= 380px) */
+@media (max-width: 380px) {
+  .top-bar {
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .mode-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .top-right {
+    gap: 3px;
+  }
+
+  .hdr-btn {
+    height: 28px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .joy-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
 }

@@ -80,9 +80,12 @@
         </div>
       </div>
       <div class="top-right">
-        <button type="button" id="btn-reset" class="hdr-btn">Reset</button>
-        <button type="button" id="btn-new-maze" class="hdr-btn hdr-cyan">New Maze</button>
-        <button type="button" id="btn-home" class="hdr-btn">Home</button>
+        <button type="button" id="btn-reset" class="hdr-btn" title="Reset current maze">Reset</button>
+        <button type="button" id="btn-new-maze" class="hdr-btn hdr-cyan" title="Generate new maze">
+          <span class="btn-text-full">New Maze</span>
+          <span class="btn-text-short">New</span>
+        </button>
+        <button type="button" id="btn-home" class="hdr-btn" title="Back to home screen">Home</button>
       </div>
     </header>
 
@@ -91,43 +94,6 @@
       <section class="maze-column">
         <div class="maze-card" id="maze-card">
           <canvas id="maze-canvas"></canvas>
-
-          <!-- VICTORY OVERLAY MODAL -->
-          <div id="victory-modal" class="victory-modal hidden" role="dialog" aria-modal="true">
-            <div class="victory-dialog">
-              <h2 class="victory-title">SPIDER IS FREE!</h2>
-              <p id="victory-sub" class="victory-sub">
-                Escaped from A (0,0) to B (9,9) via Stack DFS
-              </p>
-
-              <div class="victory-stats">
-                <div class="v-stat">
-                  <span class="v-lbl">FINAL PATH</span>
-                  <span id="v-path-len" class="v-val emerald">0 cells</span>
-                </div>
-                <div class="v-stat">
-                  <span class="v-lbl">TOTAL MOVES</span>
-                  <span id="v-moves" class="v-val cyan">0</span>
-                </div>
-                <div class="v-stat">
-                  <span class="v-lbl">CELLS POPPED</span>
-                  <span id="v-popped" class="v-val red">0</span>
-                </div>
-              </div>
-
-              <div class="v-path-box">
-                <span class="v-path-hdr">FINAL PATH (A &rarr; B) REMAINING ON STACK</span>
-                <p id="v-path-list" class="v-path-list"></p>
-              </div>
-
-              <div class="victory-actions">
-                <button type="button" id="btn-view-maze" class="hdr-btn hdr-cyan">View Maze</button>
-                <button type="button" id="btn-v-replay" class="hdr-btn hdr-blue">Replay</button>
-                <button type="button" id="btn-v-new" class="hdr-btn hdr-emerald">New Maze</button>
-                <button type="button" id="btn-v-home" class="hdr-btn">Home</button>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- CONTROL BAR -->
@@ -143,19 +109,23 @@
               <button type="button" class="mini-pill speed-btn" data-speed="8">8x</button>
             </div>
             <button type="button" id="btn-to-manual" class="ctrl-btn ctrl-indigo push-right">
-              Play Manual
+              <span class="btn-text-full">Play Manual</span>
+              <span class="btn-text-short">Manual</span>
             </button>
           </div>
 
           <div id="manual-controls" class="controls-group hidden">
             <button type="button" id="btn-manual-pop" class="ctrl-btn ctrl-pop">
-              POP (Backtrack)
+              <span class="btn-text-full">POP (Backtrack)</span>
+              <span class="btn-text-short">↩ POP</span>
             </button>
             <button type="button" id="btn-to-auto" class="ctrl-btn ctrl-emerald">
-              Auto-Finish DFS
+              <span class="btn-text-full">Auto-Finish DFS</span>
+              <span class="btn-text-short">⚡ Auto DFS</span>
             </button>
             <button type="button" id="btn-toggle-joy" class="ctrl-btn mini-pill active" title="Toggle On-Screen Joystick">
-              🕹️ Joystick
+              <span class="btn-text-full">🕹️ Joystick</span>
+              <span class="btn-text-short">🕹️ Joy</span>
             </button>
             <span id="manual-hint" class="manual-hint">
               Arrows / WASD / Joystick
@@ -167,7 +137,7 @@
               SPIDER IS FREE!
             </span>
             <button type="button" id="btn-show-summary" class="ctrl-btn ctrl-emerald">
-              Show Summary
+              Summary
             </button>
           </div>
         </div>
@@ -231,6 +201,44 @@
           </div>
         </div>
       </aside>
+    </div>
+
+    <!-- VICTORY OVERLAY MODAL (Centered full-screen overlay) -->
+    <div id="victory-modal" class="victory-modal hidden" role="dialog" aria-modal="true">
+      <div class="victory-dialog">
+        <h2 class="victory-title">SPIDER IS FREE!</h2>
+        <p id="victory-sub" class="victory-sub">
+          Escaped from A (0,0) to B (9,9) via Stack DFS
+        </p>
+
+        <div class="victory-stats">
+          <div class="v-stat">
+            <span class="v-lbl">FINAL PATH</span>
+            <span id="v-path-len" class="v-val emerald">0 cells</span>
+          </div>
+          <div class="v-stat">
+            <span class="v-lbl">TOTAL MOVES</span>
+            <span id="v-moves" class="v-val cyan">0</span>
+          </div>
+          <div class="v-stat">
+            <span class="v-lbl">CELLS POPPED</span>
+            <span id="v-popped" class="v-val red">0</span>
+          </div>
+        </div>
+
+        <div class="v-path-box">
+          <span class="v-path-hdr">FINAL PATH (A &rarr; B) REMAINING ON STACK</span>
+          <p id="v-path-list" class="v-path-list"></p>
+        </div>
+
+        <div class="victory-actions">
+          <button type="button" id="btn-view-maze" class="hdr-btn hdr-cyan">View Maze</button>
+          <button type="button" id="btn-v-replay" class="hdr-btn hdr-blue">Replay</button>
+          <button type="button" id="btn-v-new" class="hdr-btn hdr-emerald">New Maze</button>
+          <button type="button" id="btn-v-home" class="hdr-btn">Home</button>
+        </div>
+      </div>
+    </div>
     </div>
   </main>
 

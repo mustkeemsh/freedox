@@ -680,9 +680,10 @@
       autoControls.classList.add("hidden");
       manualControls.classList.add("hidden");
       winBanner.classList.remove("hidden");
-      winBannerText.textContent =
-        `SPIDER IS FREE! • Final Path: ${eng.finalPath().length} cells • ` +
-        `Total Moves: ${eng.movesCount} • Dead Ends Popped: ${eng.poppedCount}`;
+      const isMobile = window.innerWidth <= 680;
+      winBannerText.textContent = isMobile
+        ? `🎉 FREE! Path: ${eng.finalPath().length} • Moves: ${eng.movesCount}`
+        : `SPIDER IS FREE! • Final Path: ${eng.finalPath().length} cells • Total Moves: ${eng.movesCount} • Popped: ${eng.poppedCount}`;
     } else {
       winBanner.classList.add("hidden");
       autoControls.classList.toggle("hidden", state.mode !== "AUTO");

@@ -421,14 +421,15 @@ button:disabled {
   border-color: var(--cyan);
 }
 
-/* Main split layout */
+/* Main split layout (Desktop) */
 .game-layout {
   flex: 1;
   min-height: 0;
-  padding: 14px 16px;
+  padding: 16px 20px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(330px, 410px);
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 16px;
+  overflow: hidden;
 }
 
 .maze-column {
@@ -436,12 +437,13 @@ button:disabled {
   flex-direction: column;
   gap: 12px;
   min-height: 0;
+  height: 100%;
 }
 
 .maze-card {
   position: relative;
   flex: 1;
-  min-height: 320px;
+  min-height: 0;
   background: var(--panel-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -584,6 +586,7 @@ button:disabled {
   flex-direction: column;
   gap: 10px;
   min-height: 0;
+  height: 100%;
   overflow-y: auto;
 }
 
@@ -696,8 +699,7 @@ button:disabled {
 
 .stack-container {
   flex: 1;
-  min-height: 180px;
-  max-height: 320px;
+  min-height: 140px;
   background: #0d1424;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -924,10 +926,22 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 8px 0;
+  padding: 6px 0;
   flex-shrink: 0;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.joy-dpad-frame {
+  background: #111a2e;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
 .joy-row {
@@ -1003,144 +1017,130 @@ button:disabled {
 }
 
 /* ---------------- RESPONSIVE MEDIA QUERIES (TABLETS & PHONES) ---------------- */
-@media (max-width: 980px) {
-  #game-screen {
-    height: auto;
-    min-height: 100vh;
-    overflow-y: auto;
-  }
-
-  .game-layout {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 10px 12px 24px;
-  }
-
-  .maze-card {
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-    min-height: 280px;
-    aspect-ratio: 1 / 1;
-    padding: 8px;
-  }
-
-  .side-panel {
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-    min-height: auto;
-  }
-
-  .home-info-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .legend-col {
-    border-left: none;
-    border-top: 1px solid var(--border);
-    padding-left: 0;
-    padding-top: 14px;
-  }
-
-  .header-sizes {
+@media (max-width: 900px) {
+  .btn-text-full {
     display: none;
-  }
-
-  .controls-bar {
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-    height: auto;
-    min-height: 48px;
-    padding: 8px 10px;
-  }
-
-  .manual-hint {
-    display: none;
-  }
-}
-
-/* Mobile phones (portrait, <= 680px) */
-@media (max-width: 680px) {
-  :root {
-    --font-brand: 17px;
-    --font-badge: 11px;
-    --font-btn: 12px;
-    --font-stat-num: 18px;
-    --font-stat-lbl: 10px;
-    --font-mono-sm: 11px;
-    --font-stack-slot: 11px;
-    --btn-h-primary: 36px;
-    --btn-h-header: 30px;
-    --hdr-padding-x: 8px;
-    --ctrl-padding-x: 8px;
-    --joy-size: 50px;
-    --joy-font: 16px;
-    --pop-font: 12px;
   }
 
   .btn-text-short {
     display: inline;
   }
 
-  .btn-text-full {
-    display: none;
-  }
-
-  .top-bar {
-    height: 52px;
-    padding: 0 10px;
-    gap: 6px;
-  }
-
-  .top-left {
-    gap: 6px;
-  }
-
-  .top-right {
-    gap: 5px;
-  }
-
-  /* Manual controls on mobile: 3 equal buttons in one neat row */
-  #manual-controls {
-    display: flex;
+  /* Home screen mobile layout */
+  .home-card {
+    padding: 24px 16px 20px;
     width: 100%;
-    gap: 6px;
+    border-radius: 16px;
+  }
+
+  .home-info-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .legend-col {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  .launch-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .launch-actions .cta-btn {
+    width: 100%;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  /* Game screen mobile layout */
+  #game-screen {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .game-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px 12px 24px;
+    gap: 12px;
+  }
+
+  .maze-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+  }
+
+  .maze-card {
+    width: 100%;
+    max-width: min(100%, 72vh);
+    aspect-ratio: 1 / 1;
+    flex: none;
+    min-height: unset;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--panel-bg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .controls-bar {
+    width: 100%;
+    height: auto;
+    min-height: 52px;
+    padding: 6px 8px;
+    border-radius: 14px;
+  }
+
+  .controls-group {
+    width: 100%;
+    display: flex;
+    gap: 8px;
     align-items: center;
   }
 
-  #btn-manual-pop,
-  #btn-to-auto,
-  #btn-toggle-joy {
+  #manual-controls .ctrl-btn {
     flex: 1;
-    height: 38px;
-    padding: 0 6px;
-    font-size: 12px;
+    height: 44px;
+    font-size: 14px;
     font-weight: 800;
-    white-space: nowrap;
-    text-align: center;
+    padding: 0 8px;
+    border-radius: 10px;
   }
 
-  /* Auto controls on mobile */
   #auto-controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
     width: 100%;
   }
 
   #btn-play-pause,
   #btn-step {
     flex: 1;
-    height: 36px;
-    font-size: 12px;
+    height: 42px;
+    font-size: 14px;
+    font-weight: 700;
   }
 
   #btn-to-manual {
     flex: 1.2;
-    height: 36px;
-    font-size: 12px;
+    height: 42px;
+    font-size: 14px;
+    font-weight: 700;
     margin-left: 0;
   }
 
@@ -1149,78 +1149,185 @@ button:disabled {
     justify-content: center;
     margin-left: 0;
     margin-top: 4px;
-    gap: 6px;
-  }
-
-  .speed-btn {
-    height: 28px;
-    padding: 0 8px;
-    font-size: 11px;
-  }
-
-  /* Win banner on mobile */
-  .win-banner {
-    padding: 6px 10px;
-    min-height: 40px;
-  }
-
-  .win-banner-text {
-    font-size: 12px;
-  }
-
-  /* Victory modal on mobile: 2x2 action buttons */
-  .victory-actions {
-    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
   }
 
-  .victory-actions .hdr-btn {
-    height: 38px;
+  .speed-btn {
+    flex: 1;
+    max-width: 65px;
+    height: 34px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .joystick-pad {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
+  }
+
+  .joy-dpad-frame {
+    background: #111a2e;
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .joy-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 22px;
+    border-radius: 14px;
+  }
+
+  .joy-pop {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .side-panel {
+    width: 100%;
+    border-radius: 16px;
+    padding: 14px;
+    gap: 12px;
+    height: auto;
+    min-height: auto;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 10px 6px;
+    border-radius: 10px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .stack-container {
+    flex: none;
+    min-height: 60px;
+    max-height: 200px;
+  }
+
+  .stack-slot {
+    height: 34px;
     font-size: 13px;
   }
 
-  /* Home screen on mobile */
-  .home-card {
-    padding: 24px 16px;
+  .top-bar {
+    height: 54px;
+    padding: 0 12px;
   }
 
-  .home-title {
-    font-size: clamp(28px, 8vw, 42px);
+  .brand {
+    font-size: 18px;
+    letter-spacing: 0.5px;
   }
 
-  .cta-btn {
-    min-width: 100%;
-    width: 100%;
-    height: 48px;
+  .mode-badge {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .header-sizes {
+    display: none;
+  }
+
+  .hdr-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .manual-hint {
+    display: none;
+  }
+
+  /* Victory modal responsive on mobile */
+  .victory-modal {
+    padding: 12px;
+  }
+
+  .victory-dialog {
+    width: min(460px, 94vw);
+    padding: 18px 14px 16px;
+    border-radius: 18px;
+    gap: 10px;
+    max-height: 88vh;
+    max-height: 88dvh;
+  }
+
+  .victory-title {
+    font-size: 24px;
+  }
+
+  .victory-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .victory-actions .hdr-btn {
+    height: 42px;
     font-size: 14px;
+    font-weight: 700;
+  }
+
+  .v-path-list {
+    max-height: 60px;
+    font-size: 11px;
   }
 }
 
 /* Extra small mobile phones (<= 380px) */
 @media (max-width: 380px) {
-  :root {
-    --font-brand: 15px;
-    --font-badge: 10px;
-    --font-btn: 11px;
-    --font-stat-num: 16px;
-    --font-stat-lbl: 9px;
-    --font-mono-sm: 10px;
-    --font-stack-slot: 10px;
-    --btn-h-primary: 34px;
-    --btn-h-header: 28px;
-    --hdr-padding-x: 6px;
-    --ctrl-padding-x: 6px;
-    --joy-size: 46px;
-    --joy-font: 15px;
-    --pop-font: 11px;
-  }
-
   .top-bar {
-    padding: 0 6px;
+    padding: 0 8px;
     gap: 4px;
   }
 
-  .top-right {
-    gap: 3px;
+  .brand {
+    font-size: 16px;
+  }
+
+  .mode-badge {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .hdr-btn {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .joy-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  #manual-controls .ctrl-btn {
+    font-size: 12px;
+    height: 40px;
+    padding: 0 4px;
   }
 }

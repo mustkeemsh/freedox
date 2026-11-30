@@ -1,3 +1,16 @@
-# Pyrefly configuration — adds python/ to the module search path
-# so tests/test_freedox.py and python/*.py resolve imports cleanly.
-search-path = ["python"]
+# Pyrefly configuration
+project-includes = [
+    "python/**/*.py",
+    "tests/**/*.py"
+]
+
+project-excludes = [
+    "**/__pycache__"
+]
+
+python-version = "3.11"
+
+search-path = [
+    ".",
+    "python"
+]

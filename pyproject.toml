@@ -1,0 +1,7 @@
+[tool.pyrefly]
+project-includes = ["python/**/*.py", "tests/**/*.py"]
+search-path = [".", "python"]
+python-version = "3.11"
+
+[tool.pyright]
+extraPaths = [".", "python"]

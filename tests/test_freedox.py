@@ -11,18 +11,20 @@ import threading
 import unittest
 from urllib.request import urlopen
 
-# Allow imports from the python/ package directory
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
+# Allow imports from both root and python/ package directories
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR))
+sys.path.insert(0, str(ROOT_DIR / "python"))
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 import pygame
 
-from maze import DIRECTIONS, Maze, generate_maze
-from renderer import FreedoxRenderer, SpiderAnimator
-from solver import FreedoxEngine
-from stack_ds import PathStack
-from web_server import FreedoxHTTPHandler, ROOT_DIR, build_maze_payload
+from python.maze import DIRECTIONS, Maze, generate_maze
+from python.renderer import FreedoxRenderer, SpiderAnimator
+from python.solver import FreedoxEngine
+from python.stack_ds import PathStack
+from python.web_server import FreedoxHTTPHandler, ROOT_DIR, build_maze_payload
 
 
 class TestPathStack(unittest.TestCase):
